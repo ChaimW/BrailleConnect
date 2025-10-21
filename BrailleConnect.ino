@@ -24,7 +24,7 @@
 // set debug mode
 #define DEBUG true
 // set typingmode
-#define TYPING_MODE 2
+#define TYPING_MODE 0
 
 
 // create variables for keys
@@ -82,9 +82,19 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   checkKeyState();
-  //checkKeyChange();
-  //pressKeys();
-  typeLetters();
+  switch(TYPING_MODE){
+    case 0:
+      checkKeyChange();
+      break;
+    case 1:
+      pressKeys(); // currently does nothing
+      break;
+    case 2:
+      typeLetters();
+      break;
+    default:
+    break;
+  }
 }
 
 void checkKeyState() {
