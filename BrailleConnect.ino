@@ -23,6 +23,9 @@
 
 // set debug mode
 #define DEBUG true
+// set typingmode
+#define TYPING_MODE 2
+
 
 // create variables for keys
 bool key1 = LOW;
@@ -53,7 +56,7 @@ void setup() {
   }
 
     // set the IR photogate pins to input and assign them to pull up (9 pins)
-    pinMode(PIN_1, INPUT_PULLUP);
+  pinMode(PIN_1, INPUT_PULLUP);
   pinMode(PIN_2, INPUT_PULLUP);
   pinMode(PIN_3, INPUT_PULLUP);
   pinMode(PIN_4, INPUT_PULLUP);
@@ -79,7 +82,9 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   checkKeyState();
-  checkKeyChange();
+  //checkKeyChange();
+  //pressKeys();
+  typeLetters();
 }
 
 void checkKeyState() {
@@ -143,7 +148,10 @@ void checkKeyChange() {
     Serial.println(linefeed);
   }
 
-  // update
+  updateKeys();
+}
+
+void updateKeys(){
   prev_key1 = key1;
   prev_key2 = key2;
   prev_key3 = key3;
@@ -153,4 +161,71 @@ void checkKeyChange() {
   prev_space = space;
   prev_backspace = backspace;
   prev_linefeed = linefeed;
+}
+
+void pressKeys() {
+  if(key1){
+    // f
+  }
+  if(key2){
+    // d
+  }
+  if(key3){
+    // s
+  }
+  if(key4){
+    // j
+  }
+  if(key5){
+    // k
+  }
+  if(key6){
+    // l
+  }
+  if(!key1 && !key2 && !key3 && !key4 && !key5 && !key6){
+    // release letters
+
+    if(space){ // space is ignored if any letter key is pressed
+      // {this space intentionally left blank}
+    }
+    else if(backspace){
+      // KEY_BACKSPACE
+    }
+    else if(linefeed){
+      // KEY_RETURN
+    }
+    else{
+      // release all
+    }
+  }
+  
+}
+
+bool keysAreChanged(){
+  if (prev_key1 != key1 
+    || prev_key2 != key2 
+    || prev_key3 != key3 
+    || prev_key4 != key4 
+    || prev_key5 != key5 
+    || prev_key6 != key6 
+    || prev_space != space 
+    || prev_backspace != backspace 
+    || prev_linefeed != linefeed){
+      return true;
+  }
+  else{
+    return false;
+  }
+}
+
+void typeLetters(){
+  if(keysAreChanged()){
+    if(getASCII() == ' '){
+      Serial.println(" ");
+    }
+    else{
+      Serial.print(getASCII());
+    }
+    updateKeys();
+  }
 }
