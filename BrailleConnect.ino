@@ -1,25 +1,25 @@
 // define the IR photogate pins (9 pins)
-#define PIN_1 27
-#define PIN_2 26
-#define PIN_3 25
-#define PIN_4 14
-#define PIN_5 12
-#define PIN_6 13
+#define PIN_1 22
+#define PIN_2 17
+#define PIN_3 16
+#define PIN_4 21
+#define PIN_5 19
+#define PIN_6 15
 #define PIN_SPACE 5
-#define PIN_BACKSPACE 16
-#define PIN_LINEFEED 17
+#define PIN_BACKSPACE 4
+#define PIN_LINEFEED 23
 
 // LIGHTS!!
 #define LED0 2
-#define LED1 21
-#define LED2 22
-#define LED3 23
-#define LED4 18
-#define LED5 4
-#define LED6 15
+#define LED1 13
+#define LED2 12
+#define LED3 14
+#define LED4 27
+#define LED5 26
+#define LED6 25
 #define LED7 32
 #define LED8 33
-#define LED9 19
+#define LED9 18
 
 // set debug mode
 #define DEBUG true
@@ -28,26 +28,26 @@
 
 
 // create variables for keys
-bool key1 = LOW;
-bool key2 = LOW;
-bool key3 = LOW;
-bool key4 = LOW;
-bool key5 = LOW;
-bool key6 = LOW;
-bool space = LOW;
-bool backspace = LOW;
-bool linefeed = LOW;
+bool key1 = HIGH;
+bool key2 = HIGH;
+bool key3 = HIGH;
+bool key4 = HIGH;
+bool key5 = HIGH;
+bool key6 = HIGH;
+bool space = HIGH;
+bool backspace = HIGH;
+bool linefeed = HIGH;
 
 // create variables for previous state
-bool prev_key1 = LOW;
-bool prev_key2 = LOW;
-bool prev_key3 = LOW;
-bool prev_key4 = LOW;
-bool prev_key5 = LOW;
-bool prev_key6 = LOW;
-bool prev_space = LOW;
-bool prev_backspace = LOW;
-bool prev_linefeed = LOW;
+bool prev_key1 = HIGH;
+bool prev_key2 = HIGH;
+bool prev_key3 = HIGH;
+bool prev_key4 = HIGH;
+bool prev_key5 = HIGH;
+bool prev_key6 = HIGH;
+bool prev_space = HIGH;
+bool prev_backspace = HIGH;
+bool prev_linefeed = HIGH;
 
 void setup() {
   // start serial (for debug)
@@ -56,15 +56,15 @@ void setup() {
   }
 
     // set the IR photogate pins to input and assign them to pull up (9 pins)
-  pinMode(PIN_1, INPUT_PULLUP);
-  pinMode(PIN_2, INPUT_PULLUP);
-  pinMode(PIN_3, INPUT_PULLUP);
-  pinMode(PIN_4, INPUT_PULLUP);
-  pinMode(PIN_5, INPUT_PULLUP);
-  pinMode(PIN_6, INPUT_PULLUP);
-  pinMode(PIN_SPACE, INPUT_PULLUP);
-  pinMode(PIN_BACKSPACE, INPUT_PULLUP);
-  pinMode(PIN_LINEFEED, INPUT_PULLUP);
+  pinMode(PIN_1, INPUT_PULLDOWN);
+  pinMode(PIN_2, INPUT_PULLDOWN);
+  pinMode(PIN_3, INPUT_PULLDOWN);
+  pinMode(PIN_4, INPUT_PULLDOWN);
+  pinMode(PIN_5, INPUT_PULLDOWN);
+  pinMode(PIN_6, INPUT_PULLDOWN);
+  pinMode(PIN_SPACE, INPUT_PULLDOWN);
+  pinMode(PIN_BACKSPACE, INPUT_PULLDOWN);
+  pinMode(PIN_LINEFEED, INPUT_PULLDOWN);
 
   // lights are output
   pinMode(LED0, OUTPUT);

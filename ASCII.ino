@@ -207,7 +207,7 @@ char getASCII(byte dotsAsByte){
       break;
 
     default:
-      letter = ' ';
+      letter = ' '; // this space intentionally left blank
       break;
   }
   return letter;

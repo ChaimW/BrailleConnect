@@ -11,7 +11,6 @@ void setup() {
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
   digitalWrite(LED1, digitalRead(PIN_1));
   digitalWrite(LED2, digitalRead(PIN_2));
 }
